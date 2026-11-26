@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Consultas Tributarias y Vehiculares</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <!-- ===================== Vista Principal ===================== -->
+  <header class="cabecera">
+    <div class="cabecera__contenido">
+      <div>
+        <h1>Consultas Tributarias y Vehiculares</h1>
+        <p>Contribuyente (SRI) · Vehículo y matrícula (SRI) · Puntos de licencia (ANT)</p>
+      </div>
+      <div class="estado-servicios" id="estado-servicios" title="Estado de los microservicios">
+        <span class="punto" data-servicio="sri"></span>SRI
+        <span class="punto" data-servicio="ant"></span>ANT
+        <span class="estado-servicios__extra" id="estado-extra"></span>
+      </div>
+    </div>
+  </header>
+
+  <main class="contenedor">
+    <ol class="pasos" id="pasos">
+      <li class="paso paso--activo" data-paso="1"><span>1</span>Contribuyente</li>
+      <li class="paso" data-paso="2"><span>2</span>Vehículo</li>
+      <li class="paso" data-paso="3"><span>3</span>Resultados</li>
+    </ol>
+
+    <section class="grilla">
+      <div class="columna-formularios">
+        <!-- ============ Formulario de contribuyente ============ -->
+        <form class="tarjeta formulario" id="form-contribuyente" novalidate>
+          <h2>1. Datos del contribuyente</h2>
+          <p class="ayuda">Ingrese su correo y el RUC de persona natural (cédula + 001).</p>
+
+          <label for="correo">Correo electrónico</label>
+          <input id="correo" name="correo" type="email" autocomplete="email" placeholder="nombre@correo.com" required>
+          <small class="error" data-error-de="correo"></small>
+
+          <label for="ruc">RUC de persona natural</label>
+          <input id="ruc" name="ruc" inputmode="numeric" maxlength="13" placeholder="1712345678001" required>
+          <small class="error" data-error-de="ruc"></small>
+
+          <button type="submit" class="boton">Verificar contribuyente</button>
+        </form>
+
+        <!-- ============ Formulario Vehicular ============ -->
+        <form class="tarjeta formulario formulario--bloqueado" id="form-vehiculo" novalidate>
+          <h2>2. Matrícula del vehículo</h2>
+          <p class="ayuda">Disponible después de verificar al contribuyente.</p>
+
+          <label for="placa">Placa</label>
+          <input id="placa" name="placa" maxlength="8" placeholder="PBA1234" autocomplete="off" disabled required>
+          <small class="error" data-error-de="placa"></small>
+
+          <button type="submit" class="boton" disabled>Consultar vehículo</button>
+        </form>
+
+        <button type="button" class="boton boton--secundario oculto" id="btn-nueva">Nueva consulta</button>
+      </div>
+
+      <!-- ============ Vista de Resultados ============ -->
+      <div class="columna-resultados" id="resultados">
+        <div class="mensaje-global oculto" id="mensaje-global" role="alert"></div>
+
+        <article class="tarjeta vacio" id="vacio">
+          <h2>Resultados</h2>
+          <p>Aquí aparecerá la información del contribuyente, los puntos de su licencia, los datos del vehículo y los valores a pagar.</p>
+        </article>
+
+        <article class="tarjeta oculto" id="tarjeta-contribuyente"></article>
+        <article class="tarjeta oculto" id="tarjeta-licencia"></article>
+        <article class="tarjeta oculto" id="tarjeta-vehiculo"></article>
+        <article class="tarjeta oculto" id="tarjeta-matricula"></article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    Datos obtenidos de los servicios públicos del SRI y la ANT. La información de la ANT puede provenir de caché cuando su portal no está disponible.
+  </footer>
+
+  <script type="module" src="js/vista-principal.js"></script>
+</body>
+</html>

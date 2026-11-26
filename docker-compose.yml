@@ -1,0 +1,13 @@
+# Opcional: Redis para la cache. Uso: docker compose up -d
+services:
+  redis:
+    image: redis:7.4-alpine
+    container_name: cache-ant-redis
+    ports:
+      - "6379:6379"
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis-datos:/data
+
+volumes:
+  redis-datos:
